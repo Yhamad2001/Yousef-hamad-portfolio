@@ -1,447 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Business Analyst portfolio — SQL, Python, Tableau, Excel. GMU Class of 2024. Active Secret clearance." />
-  <title>Yousef Hamad | Business Analyst Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg:#0a0f1a; --bg2:#0f1624; --bg3:#141d2e;
-      --border:rgba(255,255,255,0.07);
-      --accent:#00c9a7; --accent2:#0097ff;
-      --text:#e2e8f0; --muted:#64748b; --dim:#94a3b8;
-      --card:#111827;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
-
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,26,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-    .nav-inner{max-width:1120px;margin:0 auto;padding:0 2rem;height:62px;display:flex;align-items:center;justify-content:space-between}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);letter-spacing:-0.01em}
-    .nav-logo span{color:var(--accent)}
-    .nav-links{display:flex;gap:1.8rem;align-items:center}
-    .nav-links a{font-size:0.78rem;color:var(--muted);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
-    .nav-links a:hover,.nav-links a.active{color:var(--text)}
-    .nav-resume{font-size:0.78rem!important;padding:0.38rem 1rem;border:1px solid var(--accent)!important;border-radius:4px;color:var(--accent)!important;transition:all 0.2s!important;text-transform:none!important;letter-spacing:0!important}
-    .nav-resume:hover{background:rgba(0,201,167,0.1)!important}
-    @media(max-width:768px){.nav-links{display:none}}
-
-    /* HERO */
-    #hero{max-width:1120px;margin:0 auto;min-height:100vh;display:flex;align-items:center;padding:7rem 2rem 4rem;flex-wrap:wrap;gap:2rem;position:relative}
-    .hero-content{flex:1;max-width:640px}
-    .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:1.4rem}
-    .hero-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
-    .hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;color:#fff;line-height:1.0;letter-spacing:-0.03em;margin-bottom:1.2rem}
-    .hero-name .accent{color:var(--accent)}
-    .hero-sub{font-size:0.975rem;color:var(--dim);line-height:1.85;max-width:500px;margin-bottom:1.4rem}
-    .clearance-badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:500;letter-spacing:0.04em;padding:0.4rem 0.9rem;border-radius:999px;border:1px solid rgba(0,201,167,0.35);background:rgba(0,201,167,0.08);color:var(--accent);margin-bottom:2.2rem}
-    .clearance-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
-    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
-    .btn-primary{padding:0.7rem 1.6rem;border-radius:5px;background:var(--accent);color:#0a0f1a;font-size:0.875rem;font-weight:600;text-decoration:none;transition:all 0.2s;font-family:'DM Sans',sans-serif}
-    .btn-primary:hover{background:#00e0bb;transform:translateY(-1px)}
-    .btn-ghost{padding:0.7rem 1.6rem;border-radius:5px;border:1px solid var(--border);color:var(--dim);font-size:0.875rem;font-weight:400;text-decoration:none;transition:all 0.2s}
-    .btn-ghost:hover{border-color:var(--dim);color:var(--text)}
-    .hero-stats{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
-    .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:#fff;display:block;line-height:1}
-    .stat-lbl{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.3rem}
-    .hero-img{flex-shrink:0;display:flex;justify-content:center;align-items:center}
-    .hero-img-wrap{width:240px;height:240px;border-radius:50%;border:2px solid rgba(0,201,167,0.3);overflow:hidden;background:linear-gradient(135deg,#0f2040,#0a0f1a);display:flex;align-items:center;justify-content:center;position:relative}
-    .hero-img-wrap img{width:100%;height:100%;object-fit:cover}
-    .hero-placeholder{font-family:'Syne',sans-serif;font-size:0.72rem;color:var(--muted);text-align:center;padding:1rem;line-height:1.6}
-    .hero-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,167,0.1) 0%,transparent 70%);pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)}
-    @media(max-width:900px){#hero{flex-direction:column;text-align:center}.hero-sub{margin-left:auto;margin-right:auto}.hero-stats{justify-content:center}.hero-btns{justify-content:center}.hero-tag{justify-content:center}}
-
-    /* SECTIONS */
-    .section{max-width:1120px;margin:0 auto;padding:6rem 2rem}
-    .section-label{font-size:0.68rem;letter-spacing:0.16em;color:var(--accent);text-transform:uppercase;margin-bottom:0.5rem}
-    .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:3rem}
-    .divider{border:none;border-top:1px solid var(--border)}
-
-    /* ABOUT */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-    @media(max-width:768px){.about-grid{grid-template-columns:1fr}}
-    .about-text{font-size:0.95rem;color:var(--dim);line-height:1.85}
-    .about-text p{margin-bottom:1rem}
-    .meta-row{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid var(--border);font-size:0.875rem}
-    .meta-key{color:var(--muted)}.meta-val{color:var(--text);font-weight:500;text-align:right}
-
-    /* RESUME */
-    .resume-preview{margin-top:2rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;max-width:600px}
-    .resume-preview-placeholder{background:var(--card);padding:4rem 2rem;text-align:center;color:var(--muted);font-size:0.875rem}
-    .resume-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.8rem;border-radius:5px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:0.875rem;font-weight:500;transition:all 0.2s;margin-top:0.5rem}
-    .resume-link:hover{background:rgba(0,201,167,0.1)}
-
-    /* PROJECTS */
-    .project-featured{background:var(--card);border:1px solid rgba(0,201,167,0.2);border-radius:12px;padding:2.2rem;margin-bottom:1.5rem;transition:border-color 0.2s;cursor:pointer}
-    .project-featured:hover{border-color:rgba(0,201,167,0.4)}
-    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-    @media(max-width:768px){.project-grid{grid-template-columns:1fr}}
-    .project-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.6rem;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
-    .project-card:hover{border-color:rgba(0,153,255,0.3);transform:translateY(-2px)}
-    .project-badge{display:inline-block;font-size:0.63rem;padding:0.2rem 0.7rem;border-radius:999px;background:rgba(0,201,167,0.12);color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem}
-    .project-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
-    .project-desc{font-size:0.875rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
-    .highlights-list{list-style:none;margin:1.2rem 0}
-    .highlights-list li{font-size:0.85rem;color:var(--text);padding:0.4rem 0 0.4rem 1.2rem;position:relative;line-height:1.6;border-bottom:1px solid var(--border)}
-    .highlights-list li:last-child{border-bottom:none}
-    .highlights-list li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
-    .tag-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
-    .tag{font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:4px;background:rgba(255,255,255,0.05);color:var(--dim)}
-    .project-links{display:flex;gap:0.8rem;margin-top:1.2rem;flex-wrap:wrap}
-    .proj-link{font-size:0.78rem;color:var(--accent);text-decoration:none;border:1px solid rgba(0,201,167,0.3);padding:0.3rem 0.8rem;border-radius:4px;transition:opacity 0.2s}
-    .proj-link:hover{opacity:0.75}
-    .proj-link.ghost{color:var(--dim);border-color:var(--border)}
-
-    /* SKILLS */
-    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
-    .skill-group{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.4rem}
-    .skill-group-title{font-size:0.67rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:600}
-    .skill-item{font-size:0.875rem;color:var(--dim);padding:0.35rem 0;border-bottom:1px solid var(--border)}
-    .skill-item:last-child{border-bottom:none}
-
-    /* EXPERIENCE */
-    .exp-list{display:flex;flex-direction:column;gap:1.2rem}
-    .exp-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;transition:border-color 0.2s}
-    .exp-card:hover{border-color:rgba(0,153,255,0.2)}
-    .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.2rem;flex-wrap:wrap;gap:0.5rem}
-    .exp-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff}
-    .exp-date{font-size:0.75rem;color:var(--muted);white-space:nowrap}
-    .exp-company{font-size:0.875rem;color:var(--accent2);margin-bottom:1rem}
-    .exp-bullets{list-style:none}
-    .exp-bullets li{font-size:0.875rem;color:var(--muted);padding:0.3rem 0 0.3rem 1.2rem;position:relative;line-height:1.65;border-bottom:1px solid var(--border)}
-    .exp-bullets li:last-child{border-bottom:none}
-    .exp-bullets li::before{content:"→";position:absolute;left:0;color:var(--accent2)}
-
-    /* CONTACT */
-    .contact-inner{max-width:560px}
-    .contact-inner p{font-size:0.95rem;color:var(--dim);line-height:1.8;margin-bottom:2rem}
-    .contact-links{display:flex;gap:1rem;flex-wrap:wrap}
-
-    footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.8rem;color:var(--muted)}
-
-    /* MODAL */
-    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.5rem}
-    .modal-overlay.open{display:flex}
-    .modal{background:var(--bg2);border:1px solid var(--border);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:2rem}
-    .modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem}
-    .modal-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:#fff}
-    .modal-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;padding:0 0.3rem}
-    .modal-close:hover{color:#fff}
-    .modal-desc{font-size:0.9rem;color:var(--dim);line-height:1.75;margin-bottom:1.2rem}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yousef Hamad | Business Analyst Portfolio</title>
+<meta name="description" content="Senior Associate Business Analyst portfolio: requirements, Agile/Scrum, Jira, SQL, Python, Tableau, Excel. GMU Class of 2024. Active Secret clearance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#16221c; --muted:#53635a;
+  --line:#cfd8d2; --accent:#1f5f4a; --accent-ink:#ffffff; --tag:#e3ece6;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101a15; --surface:#16231c; --ink:#e8efea; --muted:#9fb1a6;
+  --line:#2a3b32; --accent:#7fd0ac; --accent-ink:#0c1612; --tag:#1d2f26;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section,footer{scroll-margin-top:16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin:0 0 28px;padding:14px 0 0;border-top:1px solid var(--line);font-weight:500}
+nav a{text-decoration:none;color:var(--accent)}
+nav a:hover{text-decoration:underline}
+.hero{padding:72px 0 56px}
+h1{font:700 clamp(2.6rem,7vw,4.4rem)/1.05 var(--serif);margin:0 0 18px;letter-spacing:-.02em}
+.role{font:500 clamp(1.15rem,2.6vw,1.45rem)/1.4 var(--serif);margin:0 0 22px;color:var(--accent);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.lede{max-width:62ch;color:var(--muted);margin:0 0 24px}
+.clear{display:inline-block;border:2px solid var(--accent);border-radius:4px;padding:3px 12px;font:600 .9rem/1.5 var(--sans);color:var(--accent)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn{display:inline-block;padding:11px 20px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.stats{display:flex;gap:16px 40px;flex-wrap:wrap;margin:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.stats div{min-width:70px}
+.stats dt{font:700 1.9rem/1 var(--serif);margin:0}
+.stats dd{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font:700 1.9rem/1.2 var(--serif);margin:0 0 28px}
+.about{display:grid;grid-template-columns:3fr 2fr;gap:32px 48px}
+.about p{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+.preview{margin-top:24px;max-width:600px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.preview img{display:block;width:100%}
+.job{display:grid;grid-template-columns:170px 1fr;gap:8px 32px;margin-bottom:40px}
+.when{color:var(--muted);font-size:.95rem}
+.job h3,.proj h3{font:700 1.2rem/1.3 var(--serif);margin:0}
+.org{color:var(--muted);margin:2px 0 12px}
+ul{margin:0;padding-left:1.15em}
+li{margin-bottom:8px;max-width:68ch}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;margin-bottom:20px}
+.proj .meta{color:var(--muted);font-size:.95rem;margin:2px 0 12px}
+.proj .desc{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.links{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:16px;font-weight:600;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{background:var(--tag);border-radius:3px;padding:3px 10px;font-size:.88rem;margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.skills h3{font:700 1.05rem var(--serif);margin:0 0 10px}
+.skills ul{list-style:none;padding:0}
+.skills li{margin-bottom:4px}
+.edu p{margin:0 0 14px}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted)}
+footer .btn{margin:8px 8px 0 0}
+@media (max-width:700px){.job,.about{grid-template-columns:1fr}.hero{padding:48px 0 40px}}
+@media print{nav,.cta{display:none}body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <span class="nav-logo">Yousef<span> Hamad</span></span>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#resume">Resume</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-      <a href="resume.pdf" target="_blank" class="nav-resume">Resume ↗</a>
-    </div>
+<main class="wrap">
+  <div class="hero">
+    <h1>Yousef Hamad</h1>
+    <p class="role">Senior Associate Business Analyst <span class="clear">U.S. Citizen &middot; Active Secret Clearance</span></p>
+    <p class="lede">Senior Associate Business Analyst who turns stakeholder needs into epics, user stories, and testable acceptance criteria on Agile/Scrum teams. Backed by SQL, Python, Excel, and Tableau for KPI dashboards and data-driven decision-making.</p>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+    </nav>
+    <dl class="stats">
+      <div><dt>5+</dt><dd>Years experience</dd></div>
+      <div><dt>2</dt><dd>Projects</dd></div>
+      <div><dt>2</dt><dd>Degrees</dd></div>
+      <div><dt>1</dt><dd>Certification</dd></div>
+      <div><dt>Secret</dt><dd>Clearance</dd></div>
+    </dl>
   </div>
-</nav>
 
-<section id="hero">
-  <div class="hero-content">
-    <div class="hero-tag">Business Analyst · GMU · Class of 2024</div>
-    <h1 class="hero-name">Hi, I'm<br><span class="accent">Yousef.</span></h1>
-    <p class="hero-sub">
-      Results-driven Business Analyst with 3+ years of experience in SQL, Python, Excel, and Tableau.
-      Skilled in transforming business requirements into actionable insights —
-      from KPI dashboards to predictive models that support data-driven decision-making.
-    </p>
-    <div class="clearance-badge">Active Secret Clearance · U.S. Citizen</div>
-    <div class="hero-btns">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="https://www.linkedin.com/in/yousef-hamad/" target="_blank" class="btn-ghost">LinkedIn ↗</a>
-      <a href="#contact" class="btn-ghost">Get In Touch</a>
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>Senior Associate Business Analyst with a B.S. in Computational and Data Sciences from George Mason University (December 2024) and an A.S. in Computer Science from NOVA. I turn stakeholder needs into clear requirements through elicitation, gap analysis, user stories, and acceptance criteria, and I back them with KPI definition, dashboard development, and process improvement. Active Secret clearance; AWS Certified Cloud Practitioner.</p>
+        <p>At Peraton, I act as the functional liaison between business stakeholders, developers, UX designers, and QA, facilitating Agile/Scrum backlog refinement and validating requirements traceability through test case review and regression testing. Before that, as Operations Coordinator at Always Towing and Recovery, I maintained Excel-based KPI dashboards, contributing to an 18% reduction in average response time and a 12% improvement in fleet utilization.</p>
+        <p>I work with Jira, Confluence, SQL, Python, Excel, Tableau, and Power BI, and I enjoy bridging business needs and technical solutions through structured analysis, clear documentation, and insights that help stakeholders make informed decisions.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>University</dt><dd>George Mason University</dd></div>
+        <div><dt>Degree</dt><dd>B.S. Computational &amp; Data Sciences</dd></div>
+        <div><dt>Graduated</dt><dd>December 2024</dd></div>
+        <div><dt>Also</dt><dd>A.S. Computer Science, NOVA (June 2021)</dd></div>
+        <div><dt>Location</dt><dd>Herndon, VA</dd></div>
+        <div><dt>Certification</dt><dd>AWS Cloud Practitioner</dd></div>
+        <div><dt>Clearance</dt><dd>Active Secret</dd></div>
+        <div><dt>Citizenship</dt><dd>U.S. Citizen</dd></div>
+      </dl>
     </div>
-    <div class="hero-stats">
-      <div><span class="stat-num">3+</span><span class="stat-lbl">Years Exp.</span></div>
-      <div><span class="stat-num">2</span><span class="stat-lbl">Projects</span></div>
-      <div><span class="stat-num">2</span><span class="stat-lbl">Degrees</span></div>
-      <div><span class="stat-num">1</span><span class="stat-lbl">Cert</span></div>
-      <div><span class="stat-num">Secret</span><span class="stat-lbl">Clearance</span></div>
+  </section>
+  <section id="education" class="edu">
+    <h2>Education and certifications</h2>
+    <p><strong>B.S. Computational and Data Sciences</strong><br>George Mason University, Fairfax, VA &middot; December 2024</p>
+    <p><strong>A.S. Computer Science</strong><br>Northern Virginia Community College, Alexandria, VA &middot; June 2021</p>
+    <p><strong>AWS Certified Cloud Practitioner</strong></p>
+    <p><strong>Security clearance:</strong> Active Secret (U.S. citizen)</p>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Business analysis</h3><ul>
+        <li>Requirements elicitation</li><li>Gap analysis</li><li>User stories and acceptance criteria</li>
+        <li>Requirements traceability</li><li>Stakeholder management</li></ul></div>
+      <div><h3>Agile and delivery</h3><ul>
+        <li>Agile/Scrum</li><li>Backlog refinement</li><li>Sprint planning</li>
+        <li>Regression testing</li><li>Cross-functional collaboration</li></ul></div>
+      <div><h3>Analytics</h3><ul>
+        <li>SQL, Python</li><li>Tableau, Power BI, Excel</li><li>KPI definition and dashboards</li><li>EDA and trend analysis</li></ul></div>
+      <div><h3>Tools and clearance</h3><ul>
+        <li>Jira, Confluence</li><li>Microsoft Word, PowerPoint</li><li>Secure data handling</li><li>Active Secret clearance</li></ul></div>
     </div>
-  </div>
-  <div class="hero-img">
-    <div style="position:relative;">
-      <div class="hero-glow"></div>
-      <div class="hero-img-wrap">
-        <img src="headshot.jpg" alt="Yousef Hamad" />
+  </section>
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="when">July 2026 &ndash; Present<br>Herndon, VA</div>
+      <div>
+        <h3>Senior Associate Business Analyst</h3>
+        <p class="org">Peraton</p>
+        <ul>
+          <li>Serve as functional liaison between business stakeholders, developers, UX designers, and QA, translating business needs into epics, user stories, and testable acceptance criteria in Jira.</li>
+          <li>Facilitate Agile/Scrum backlog refinement, story estimation, and Definition of Ready reviews with cross-functional teams.</li>
+          <li>Conduct requirements elicitation, gap analysis, and stakeholder management, resolving ambiguous and conflicting requirements through documented customer decisions and scope definition, preventing rework across related features.</li>
+          <li>Analyze user research against existing designs and business requirements, identifying functional gaps and driving design changes with UX and development prior to build.</li>
+          <li>Validate requirements traceability by peer reviewing test cases against acceptance criteria and executing manual regression testing, reporting defects to the release team ahead of delivery deadlines.</li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
 
-<hr class="divider" />
-
-<section id="about" class="section">
-  <div class="section-label">01 — About</div>
-  <h2 class="section-title">About Me</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>Business Analyst with a B.S. in Computational and Data Sciences from George Mason University (December 2024) and an A.S. in Computer Science from NOVA. I combine business analysis and data analytics to turn stakeholder needs into actionable solutions through requirements gathering, KPI definition, dashboard development, and process improvement. Active Secret clearance; AWS Certified Cloud Practitioner.</p>
-      <p>As Operations Coordinator at Always Towing and Recovery, I analyze operational data and maintain Excel-based KPI dashboards, contributing to an 18% reduction in average response time and a 12% improvement in fleet utilization. Previously, as a Data Analyst at ICF, I used Python, SQL, and Tableau to clean and analyze large datasets, improving data accuracy by 7% and reducing manual reporting time by 9%.</p>
-      <p>I work with SQL, Python, Excel, Tableau, and Power BI, and I enjoy bridging business needs and technical solutions through structured analysis, clear documentation, and insights that help stakeholders make informed decisions.</p>
-    </div>
-    <div>
-      <div class="meta-row"><span class="meta-key">University</span><span class="meta-val">George Mason University</span></div>
-      <div class="meta-row"><span class="meta-key">Degree</span><span class="meta-val">B.S. Computational & Data Sciences</span></div>
-      <div class="meta-row"><span class="meta-key">Graduated</span><span class="meta-val">December 2024</span></div>
-      <div class="meta-row"><span class="meta-key">Also</span><span class="meta-val">A.S. Computer Science, NOVA (June 2021)</span></div>
-      <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Falls Church, VA</span></div>
-      <div class="meta-row"><span class="meta-key">Certification</span><span class="meta-val">AWS Certified Cloud Practitioner</span></div>
-      <div class="meta-row"><span class="meta-key">Security Clearance</span><span class="meta-val">Active Secret</span></div>
-      <div class="meta-row"><span class="meta-key">Citizenship</span><span class="meta-val">U.S. Citizen</span></div>
-      <div class="meta-row"><span class="meta-key">Status</span><span class="meta-val">Open to opportunities</span></div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<section id="resume" class="section">
-  <div class="section-label">02 — Resume</div>
-  <h2 class="section-title">Resume</h2>
-  <a href="resume.pdf" target="_blank" class="resume-link">Download PDF ↗</a>
-  <div class="resume-preview">
-    <img src="resume-preview.png" alt="Resume Preview" style="width:100%;display:block;" />
-  </div>
-</section>
-
-<hr class="divider" />
-
-<section id="projects" class="section">
-  <div class="section-label">03 — Projects</div>
-  <h2 class="section-title">Projects</h2>
-
-  <div class="project-featured" onclick="openModal('modal-churn')">
-    <span class="project-badge">Featured Project · Personal Project</span>
-    <div class="project-title">Customer Churn & Revenue Risk Analysis</div>
-    <p class="project-desc">A complete end-to-end churn analytics pipeline covering 20 accounts and $46,705 in active MRR. SQL models risk from behavioral data, Python assigns individual churn probability scores via logistic regression, Tableau visualizes the risk landscape, and Excel gives leadership a live scenario model showing the dollar impact of reducing churn.</p>
-    <ul class="highlights-list">
-      <li>Designed a 4-table MySQL schema and authored 15+ SQL queries to calculate churn rates by segment, build a composite health score weighted across usage, satisfaction, and tenure, and classify all accounts as CRITICAL, HIGH, MEDIUM, or LOW risk</li>
-      <li>Trained a logistic regression model in Python using 7 behavioral features — achieving clean separation between churned accounts (avg probability 0.945) and active accounts (avg 0.028)</li>
-      <li>Developed a 4-sheet Tableau dashboard with a revenue heatmap, customer health scatter plot sized by MRR, and usage trend comparison — revealing churned customers averaged a 6x lower usage score than active customers before churn</li>
-      <li>Built an Excel executive summary with a live what-if model: reducing churn from 40% to 25% recovers $93,410 in annual revenue</li>
-    </ul>
-    <div class="tag-list">
-      <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Python</span>
-      <span class="tag">scikit-learn</span><span class="tag">Tableau</span><span class="tag">Excel</span>
-    </div>
-    <div class="project-links">
-      <a href="https://github.com/Yhamad2001" target="_blank" class="proj-link" onclick="event.stopPropagation()">GitHub ↗</a>
-      <a href="https://public.tableau.com/app/profile/yousef.hamad/viz/ChurnRiskDashboard/Dashboard1" target="_blank" class="proj-link" onclick="event.stopPropagation()">Live Dashboard ↗</a>
-      <span class="proj-link ghost" onclick="event.stopPropagation();openModal('modal-churn')">View Details</span>
-    </div>
-  </div>
-
-  <div class="project-featured" onclick="openModal('modal-workforce')" style="border-color:rgba(0,153,255,0.2);">
-    <span class="project-badge" style="background:rgba(0,153,255,0.12);color:var(--accent2);">Academic Project · George Mason University</span>
-    <div class="project-title">Workforce Operations & KPI Analysis</div>
-    <p class="project-desc">A normalized MySQL database and 6-tab Excel KPI dashboard built to centralize workforce data across 5 departments and 15 employees. Covers attendance tracking, overtime cost analysis, and Q1 vs Q2 performance score trends — all surfaced through conditional formatting, pivot tables, and embedded charts designed for operational decision-making.</p>
-    <ul class="highlights-list">
-      <li>Designed a 4-table relational schema (employees, attendance, overtime, performance reviews) and populated it with 3 months of operational records across 5 departments and 15 employees</li>
-      <li>Authored 20+ SQL queries extracting KPIs including payroll estimates, attendance rate flags, Q1 vs Q2 performance score deltas, and overtime cost by department — surfacing an 18% attendance variance across regions</li>
-      <li>Built a 6-tab Excel dashboard with conditional formatting, pivot tables, and embedded charts — flagging employees below 80% attendance and identifying Logistics as the highest overtime cost department</li>
-      <li>Cross-joined overtime and absence data to identify a burnout pattern in Logistics and Operations, supporting a data-driven headcount rebalancing recommendation</li>
-    </ul>
-    <div class="tag-list">
-      <span class="tag">SQL</span><span class="tag">MySQL</span>
-      <span class="tag">Excel</span><span class="tag">KPI Dashboards</span>
-      <span class="tag">Data Modeling</span>
-    </div>
-    <div class="project-links">
-      <a href="https://github.com/Yhamad2001" target="_blank" class="proj-link" style="color:var(--accent2);border-color:rgba(0,153,255,0.3);" onclick="event.stopPropagation()">GitHub ↗</a>
-      <span class="proj-link ghost" onclick="event.stopPropagation();openModal('modal-workforce')">View Details</span>
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<section id="skills" class="section">
-  <div class="section-label">04 — Skills</div>
-  <h2 class="section-title">Technical Skills</h2>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <div class="skill-group-title">Languages</div>
-      <div class="skill-item">SQL</div>
-      <div class="skill-item">Python</div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">BI & Visualization</div>
-      <div class="skill-item">Tableau</div>
-      <div class="skill-item">Power BI</div>
-      <div class="skill-item">Excel</div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Cloud</div>
-      <div class="skill-item">AWS Certified Cloud Practitioner</div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Analytics</div>
-      <div class="skill-item">KPI Definition</div>
-      <div class="skill-item">Performance Metrics</div>
-      <div class="skill-item">Dashboard Development</div>
-      <div class="skill-item">EDA & Trend Analysis</div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Process</div>
-      <div class="skill-item">Agile / Scrum</div>
-      <div class="skill-item">Requirements Gathering</div>
-      <div class="skill-item">Cross-Functional Collaboration</div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Tools & Clearance</div>
-      <div class="skill-item">Microsoft Word, PowerPoint, Excel</div>
-      <div class="skill-item">Secure Data Handling</div>
-      <div class="skill-item">Active Secret Clearance</div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<section id="experience" class="section">
-  <div class="section-label">05 — Experience</div>
-  <h2 class="section-title">Experience</h2>
-  <div class="exp-list">
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div class="exp-title">Operations Coordinator</div>
-        <div class="exp-date">March 2025 – Present</div>
+    <div class="job">
+      <div class="when">March 2025 &ndash; June 2026<br>Washington, D.C.</div>
+      <div>
+        <h3>Operations Coordinator</h3>
+        <p class="org">Always Towing and Recovery</p>
+        <ul>
+          <li>Performed trend analysis and operational performance monitoring using transactional data, contributing to an 18% reduction in average response time.</li>
+          <li>Translated operational and management requirements into data-driven process improvements, reducing scheduling conflicts and idle time by 10%.</li>
+          <li>Developed Excel-based tracking reports and KPI dashboards for response time, job completion, and downtime, improving fleet utilization by 12%.</li>
+          <li>Partnered with drivers, supervisors, and leadership to align operational metrics with business objectives.</li>
+        </ul>
       </div>
-      <div class="exp-company">Always Towing and Recovery · Washington, D.C.</div>
-      <ul class="exp-bullets">
-        <li>Performed trend analysis and operational performance monitoring using transactional and operational data, contributing to an 18% reduction in average response time.</li>
-        <li>Translated operational and management requirements into data-driven process improvements, reducing scheduling conflicts and idle time by 10%.</li>
-        <li>Developed and maintained Excel-based tracking reports and KPI dashboards for response time, job completion, and downtime metrics, improving fleet utilization by 12%.</li>
-        <li>Collaborated with drivers, supervisors, and leadership to support process improvement initiatives and align operational metrics with business objectives.</li>
+    </div>
+
+    <div class="job">
+      <div class="when">August 2021 &ndash; February 2025<br>Washington, D.C.</div>
+      <div>
+        <h3>Dispatcher</h3>
+        <p class="org">Abe&rsquo;s Transportation</p>
+        <ul>
+          <li>Built Excel dashboards tracking route utilization and on-time departure rates, and presented weekly KPI summaries to operations management.</li>
+          <li>Analyzed historical dispatch logs and ridership data to identify demand patterns, reducing scheduling conflicts by 15%.</li>
+          <li>Coordinated real-time data collection across multiple routes to support data-driven staffing decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="proj">
+      <h3>Customer Churn &amp; Revenue Risk Analysis</h3>
+      <p class="meta">Featured &middot; Personal project &middot; October&ndash;December 2023</p>
+      <p class="desc">An end-to-end churn analytics pipeline covering 20 accounts and $46,705 in active MRR. SQL models risk from behavioral data, Python scores each account&rsquo;s churn probability, Tableau shows the risk landscape, and Excel gives leadership a live scenario model of what reducing churn is worth.</p>
+      <ul>
+        <li>Designed a 4-table MySQL schema and wrote 15+ SQL queries to calculate churn by segment, build a health score weighted across usage, satisfaction, and tenure, and classify accounts as Critical, High, Medium, or Low risk.</li>
+        <li>Trained a logistic regression model in Python on 7 behavioral features, separating churned accounts (average probability 0.945) from active accounts (0.028).</li>
+        <li>Built a 4-sheet Tableau dashboard (revenue heatmap, health scatter plot sized by MRR, usage trends) showing churned customers averaged a 6x lower usage score than active customers before churn.</li>
+        <li>Built an Excel what-if model showing that reducing churn from 40% to 25% recovers $93,410 in annual revenue.</li>
       </ul>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div class="exp-title">Data Analyst</div>
-        <div class="exp-date">June 2024 – August 2024</div>
+      <ul class="tags"><li>SQL</li><li>MySQL</li><li>Python</li><li>scikit-learn</li><li>Tableau</li><li>Excel</li></ul>
+      <div class="links">
+        <a href="https://github.com/Yhamad2001" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://public.tableau.com/app/profile/yousef.hamad/viz/ChurnRiskDashboard/Dashboard1" target="_blank" rel="noopener">Live Tableau dashboard</a>
       </div>
-      <div class="exp-company">ICF International · Fairfax, VA</div>
-      <ul class="exp-bullets">
-        <li>Leveraged Python, SQL, and Excel to clean, validate, and analyze large datasets, improving data accuracy by 7% and supporting data-driven decision-making across project teams.</li>
-        <li>Developed interactive Tableau dashboards and KPI reporting tools to visualize performance metrics, reducing manual reporting time by 9% and enhancing stakeholder visibility into project outcomes.</li>
-        <li>Conducted exploratory data analysis (EDA) and trend analysis on client datasets, delivering actionable insights that contributed to process improvements and increased reporting efficiency by 5%.</li>
+    </article>
+
+    <article class="proj">
+      <h3>Workforce Operations &amp; KPI Analysis</h3>
+      <p class="meta">Academic project &middot; George Mason University &middot; January&ndash;April 2024</p>
+      <p class="desc">A normalized MySQL database and 6-tab Excel KPI dashboard that centralizes workforce data across 5 departments and 15 employees, covering attendance, overtime cost, and Q1 vs Q2 performance trends.</p>
+      <ul>
+        <li>Designed a 4-table relational schema (employees, attendance, overtime, performance reviews) and populated it with operational records.</li>
+        <li>Wrote 20+ SQL queries for payroll estimates, attendance flags, performance score changes, and overtime cost by department, surfacing an 18% attendance variance across departments.</li>
+        <li>Built a 6-tab Excel dashboard with pivot tables, conditional formatting, and charts, flagging employees below 80% attendance and identifying Logistics as the highest overtime cost department.</li>
+        <li>Cross-joined overtime and absence data to identify a burnout pattern in Logistics and Operations, supporting a headcount rebalancing recommendation.</li>
       </ul>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div class="exp-title">Dispatcher</div>
-        <div class="exp-date">August 2021 – May 2024</div>
-      </div>
-      <div class="exp-company">Abe's Transportation · Washington, D.C.</div>
-      <ul class="exp-bullets">
-        <li>Built Excel dashboards tracking route utilization and on-time departure rates, presenting weekly KPI summaries to operations management.</li>
-        <li>Analyzed historical dispatch logs and ridership data to identify demand patterns, reducing scheduling conflicts by 15%.</li>
-        <li>Coordinated real-time data collection across multiple routes to monitor operational performance and support data-driven staffing decisions.</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<hr class="divider" />
-
-<section id="contact" class="section">
-  <div class="section-label">06 — Contact</div>
-  <h2 class="section-title">Get In Touch</h2>
-  <div class="contact-inner">
-    <p>Open to full-time Business Analyst opportunities and conversations about business analysis, process improvement, Agile delivery, requirements gathering, and data-driven decision making. U.S. Citizen with an active Secret clearance.</p>
-    <div class="contact-links">
-      <a href="mailto:Yousef.hamad5655@hotmail.com" class="btn-primary">Send Email</a>
-      <a href="https://github.com/Yhamad2001" target="_blank" class="btn-ghost">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/yousef-hamad/" target="_blank" class="btn-ghost">LinkedIn ↗</a>
-    </div>
-  </div>
-</section>
-
-<footer>© Yousef Hamad &nbsp;·&nbsp; Built with HTML · CSS · ❤</footer>
-
-<!-- MODAL: Churn -->
-<div class="modal-overlay" id="modal-churn" onclick="closeOnOverlay(event,'modal-churn')">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">Customer Churn & Revenue Risk Analysis</div>
-      <button class="modal-close" onclick="closeModal('modal-churn')">✕</button>
-    </div>
-    <p class="modal-desc">End-to-end churn analytics pipeline covering 20 customers and $46,705 in active MRR. Every layer answers a specific business question — which customers are at risk, how much revenue is exposed, and what reducing churn is worth in dollars.</p>
-    <ul class="highlights-list">
-      <li>4-table MySQL schema: customers, subscriptions, support tickets, product usage</li>
-      <li>15+ SQL queries — churn rates by segment, composite health score, CRITICAL/HIGH/MEDIUM/LOW risk classification</li>
-      <li>Logistic regression in Python: 7 behavioral features, churned avg 0.945 vs active avg 0.028</li>
-      <li>4-sheet Tableau dashboard with filter actions — revenue heatmap, customer health scatter, usage trend</li>
-      <li>Excel what-if model: 40%→25% churn reduction = $93,410 annual revenue recovery</li>
-    </ul>
-    <div class="tag-list">
-      <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Python</span>
-      <span class="tag">scikit-learn</span><span class="tag">Tableau</span><span class="tag">Excel</span>
-    </div>
-    <br>
-    <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
-      <a href="https://github.com/Yhamad2001" target="_blank" class="proj-link">GitHub Repo ↗</a>
-      <a href="https://public.tableau.com/app/profile/yousef.hamad/viz/ChurnRiskDashboard/Dashboard1" target="_blank" class="proj-link">Live Tableau Dashboard ↗</a>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: Workforce -->
-<div class="modal-overlay" id="modal-workforce" onclick="closeOnOverlay(event,'modal-workforce')">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">Workforce Operations & KPI Analysis</div>
-      <button class="modal-close" onclick="closeModal('modal-workforce')">✕</button>
-    </div>
-    <p class="modal-desc">Normalized MySQL database and 6-tab Excel KPI dashboard built at George Mason University to model workforce performance across attendance, overtime, and quarterly reviews for 5 departments and 15 employees.</p>
-    <ul class="highlights-list">
-      <li>4-table schema: employees, attendance, overtime_log, performance_reviews</li>
-      <li>20+ SQL queries — payroll estimates, attendance flags, OT cost by dept, Q1 vs Q2 score deltas</li>
-      <li>Excel: 6-tab workbook with pivot tables, conditional formatting, and 6 embedded charts</li>
-      <li>Cross-joined OT and absence data to surface a burnout pattern in Logistics and Operations</li>
-      <li>Identified 18% attendance variance across regions</li>
-    </ul>
-    <div class="tag-list">
-      <span class="tag">SQL</span><span class="tag">MySQL</span>
-      <span class="tag">Excel</span><span class="tag">KPI Dashboards</span>
-    </div>
-    <br>
-    <a href="https://github.com/Yhamad2001" target="_blank" class="proj-link">GitHub Repo ↗</a>
-  </div>
-</div>
-
-<script>
-  function openModal(id){document.getElementById(id).classList.add('open')}
-  function closeModal(id){document.getElementById(id).classList.remove('open')}
-  function closeOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id)}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'))})
-  const sections=document.querySelectorAll('section[id]')
-  const navLinks=document.querySelectorAll('.nav-links a[href^="#"]')
-  window.addEventListener('scroll',()=>{
-    let cur=''
-    sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id})
-    navLinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')})
+      <ul class="tags"><li>SQL</li><li>MySQL</li><li>Excel</li><li>KPI dashboards</li><li>Data modeling</li></ul>
+      <div class="links"><a href="https://github.com/Yhamad2001" target="_blank" rel="noopener">GitHub</a></div>
+    </article>
+  </section>
+  <section id="resume">
+    <h2>Resume</h2>
+    <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+    <div class="preview"><img src="resume-preview.png" alt="Preview of Yousef Hamad&rsquo;s resume"></div>
+  </section>
+ooter id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>I&rsquo;m open to opportunities that match my skills and experience, including business analysis, data analysis, and related roles. If you have something that might be a fit, I&rsquo;d be glad to hear from you.</p>
+  <a class="btn primary" href="mailto:Yousef.hamad5655@hotmail.com">Send email</a>
+  <a class="btn ghost" href="https://github.com/Yhamad2001" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn ghost" href="https://www.linkedin.com/in/yousef-hamad/" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+</body>
+</html>
   })
 </script>
 </body>
