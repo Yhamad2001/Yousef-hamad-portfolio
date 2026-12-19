@@ -1,69 +1,54 @@
-# Yousef Hamad — Business Analyst Portfolio
+# Yousef Hamad | Business Analyst Portfolio
 
-**Live site:** [yhamad2001.github.io/Yousef-Hamad-Portfolio](https://Yhamad2001.github.io/Yousef-Hamad-Portfolio/)
-
----
+**Live site:** [yhamad2001.github.io/Yousef-Hamad-Portfolio](https://yhamad2001.github.io/Yousef-Hamad-Portfolio/)
 
 ## About
 
-Business Analyst with 3+ years of experience in SQL, Python, Tableau, and Excel.
-B.S. Computational and Data Sciences — George Mason University, December 2024.
-AWS Certified Cloud Practitioner.
+Senior Associate Business Analyst who turns stakeholder needs into epics, user stories, and testable acceptance criteria on Agile/Scrum teams, backed by SQL, Python, Excel, and Tableau for KPI dashboards and data-driven decision-making.
 
----
+- B.S. Computational and Data Sciences, George Mason University (December 2024)
+- A.S. Computer Science, Northern Virginia Community College (June 2021)
+- AWS Certified Cloud Practitioner
+- U.S. Citizen, Active Secret Clearance
 
 ## Projects
 
 ### Customer Churn & Revenue Risk Analysis
-**Tools:** SQL · Python · Tableau · Excel
+**Tools:** SQL · MySQL · Python · Tableau · Excel
 
-End-to-end churn analytics pipeline covering 20 accounts and $46,705 in active MRR.
-SQL models risk from behavioral data, Python assigns churn probability scores via
-logistic regression, Tableau visualizes the risk landscape, and Excel delivers a
-live what-if scenario model.
-
-- [GitHub Repo](https://github.com/Yhamad2001/Customer-Churn-Revenue-Analysis)
-- [Live Tableau Dashboard](https://public.tableau.com/app/profile/yousef.hamad/viz/ChurnRiskDashboard/Dashboard1)
+End-to-end churn analytics pipeline covering 20 accounts and $46,705 in active MRR. SQL models risk from behavioral data, Python assigns churn probability scores via logistic regression, Tableau visualizes the risk landscape, and Excel delivers a live what-if scenario model.
 
 **Key finding:** Reducing churn from 40% to 25% recovers $93,410 in annual revenue.
 
----
+[GitHub Repo](https://github.com/Yhamad2001/Customer-Churn-Revenue-Analysis) · [Live Tableau Dashboard](https://public.tableau.com/app/profile/yousef.hamad/viz/ChurnRiskDashboard/Dashboard1)
 
 ### Workforce Operations & KPI Analysis
-**Tools:** SQL · Excel
+**Tools:** SQL · MySQL · Excel
 
-Normalized MySQL database and 6-tab Excel KPI dashboard modeling workforce
-performance across attendance, overtime, and quarterly reviews for 5 departments
-and 15 employees.
+Normalized MySQL database and 6-tab Excel KPI dashboard modeling workforce performance across attendance, overtime, and quarterly reviews for 5 departments and 15 employees.
 
-- [GitHub Repo](https://github.com/Yhamad2001/Workforce-KPI-Analysis)
+**Key finding:** Identified an 18% attendance variance across departments and a burnout pattern in Logistics and Operations, where high overtime coincided with increased absences.
 
-**Key finding:** Identified 18% attendance variance across regions and surfaced a
-correlation between high overtime hours and increased absences.
-
----
+[GitHub Repo](https://github.com/Yhamad2001/Workforce-KPI-Analysis)
 
 ## Skills
 
 | Category | Skills |
 |---|---|
+| Business Analysis | Requirements Elicitation, Gap Analysis, User Stories & Acceptance Criteria, Requirements Traceability |
+| Agile & Delivery | Agile/Scrum, Backlog Refinement, Sprint Planning, Regression Testing |
 | Languages | SQL, Python |
 | BI & Visualization | Tableau, Power BI, Excel |
-| Cloud | AWS (Certified) |
 | Analytics | KPI Dashboards, Predictive Modeling, EDA |
-| Process | Agile/Scrum, Requirements Gathering |
-
----
+| Tools & Cloud | Jira, Confluence, AWS (Certified) |
 
 ## Experience
 
 | Role | Company | Period |
 |---|---|---|
-| Business Analyst | Peraton | July 2026 - Present |
-| Operations Coordinator | Advantage Wrecker | Mar 2025 – June 2026 |
-| Dispatcher | Abe's Transportation | Aug 2021 – May 2024 |
-
----
+| Senior Associate Business Analyst | Peraton | July 2026 – Present |
+| Operations Coordinator | Always Towing and Recovery | March 2025 – June 2026 |
+| Dispatcher | Abe's Transportation | August 2021 – February 2025 |
 
 ## Contact
 
